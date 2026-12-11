@@ -1,0 +1,308 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Optima Local";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/Optima-Regular.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Optima Local";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/Optima-Italic.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Optima Local";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/Optima-Medium.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Optima Local";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/Optima-Bold.ttf") format("truetype");
+}
+
+:root {
+  --color-diplomatic-navy: #081a34;
+  --color-royal-gold: #ebc16a;
+  --color-heritage-ivory: #f5f2ea;
+  --color-midnight-blue: #142d4e;
+  --color-antique-gold: #b38b40;
+  --color-hibiscus-maroon: #862c3b;
+  --color-pure-white: #ffffff;
+
+  --font-optima: "Optima Local", "Marcellus", "Optima", "Hoefler Text", Georgia, serif;
+  --font-avenir: "Avenir Next", "Avenir", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-montserrat: var(--font-montserrat-loaded), "Helvetica Neue", Arial, sans-serif;
+  --font-cormorant: var(--font-cormorant-loaded), "Cormorant Garamond", "Playfair Display", Georgia, serif;
+}
+
+html,
+body {
+  background-color: var(--color-diplomatic-navy);
+  color: var(--color-heritage-ivory);
+  font-family: var(--font-avenir);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+body {
+  min-height: 100svh;
+}
+
+::selection {
+  background-color: rgba(235, 193, 106, 0.28);
+  color: var(--color-heritage-ivory);
+}
+
+/* Visible, elegant focus ring for keyboard navigation */
+:focus-visible {
+  outline: 1px solid var(--color-royal-gold);
+  outline-offset: 3px;
+  border-radius: 1px;
+}
+
+/* Deep tonal field, matched to palette (60/20/15/5) */
+.surface-navy-field {
+  background:
+    radial-gradient(
+      1200px 800px at 50% -10%,
+      rgba(20, 45, 78, 0.9) 0%,
+      rgba(8, 26, 52, 1) 55%,
+      rgba(5, 18, 38, 1) 100%
+    );
+}
+
+/* ─── Intro Reveal ─────────────────────────────────────────────── */
+
+.intro-emblem {
+  animation: introEmblem 1500ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  filter: drop-shadow(0 0 40px rgba(235, 193, 106, 0));
+}
+
+@keyframes introEmblem {
+  0% {
+    opacity: 0;
+    transform: scale(0.08);
+    filter: drop-shadow(0 0 0 rgba(235, 193, 106, 0.9));
+  }
+  25% {
+    opacity: 1;
+    filter: drop-shadow(0 0 32px rgba(235, 193, 106, 0.7));
+  }
+  60% {
+    transform: scale(1.04);
+    filter: drop-shadow(0 0 28px rgba(235, 193, 106, 0.45));
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: drop-shadow(0 0 0 rgba(235, 193, 106, 0));
+  }
+}
+
+.intro-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  width: 180px;
+  height: 180px;
+  border-radius: 9999px;
+  border: 1px solid rgba(235, 193, 106, 0.6);
+  animation: introRing 1600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  pointer-events: none;
+}
+
+.intro-ring-1 {
+  animation-delay: 200ms;
+}
+
+.intro-ring-2 {
+  animation-delay: 420ms;
+  border-color: rgba(235, 193, 106, 0.42);
+}
+
+.intro-ring-3 {
+  animation-delay: 620ms;
+  border-color: rgba(235, 193, 106, 0.22);
+}
+
+@keyframes introRing {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.2);
+  }
+  40% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(4.2);
+  }
+}
+
+.intro-wordmark {
+  opacity: 0;
+  animation: introWordmark 900ms cubic-bezier(0.22, 1, 0.36, 1) 800ms both;
+}
+
+@keyframes introWordmark {
+  from {
+    opacity: 0;
+    transform: translate(0, 200px);
+  }
+  to {
+    opacity: 0.9;
+    transform: translate(0, 180px);
+  }
+}
+
+/* ─── Scroll Reveal ────────────────────────────────────────────── */
+
+.reveal {
+  opacity: 0;
+  transition:
+    opacity 900ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.reveal[data-direction="up"] { transform: translateY(32px); }
+.reveal[data-direction="down"] { transform: translateY(-24px); }
+.reveal[data-direction="left"] { transform: translateX(32px); }
+.reveal[data-direction="right"] { transform: translateX(-32px); }
+.reveal[data-direction="zoom"] { transform: scale(0.94); }
+.reveal[data-direction="fade"] { transform: none; }
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ─── Ambient looping motion ──────────────────────────────────── */
+
+.ambient-rotate-slow {
+  animation: ambientRotateSlow 42s linear infinite;
+  transform-origin: center;
+}
+
+.ambient-rotate-reverse {
+  animation: ambientRotateSlow 56s linear infinite reverse;
+  transform-origin: center;
+}
+
+.ambient-rotate-fast {
+  animation: ambientRotateSlow 26s linear infinite;
+  transform-origin: center;
+}
+
+.ambient-rotate-orbit {
+  animation: ambientRotateSlow 18s linear infinite;
+  transform-origin: center;
+}
+
+.ambient-rotate-orbit-reverse {
+  animation: ambientRotateSlow 24s linear infinite reverse;
+  transform-origin: center;
+}
+
+@keyframes ambientRotateSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.ambient-float {
+  animation: ambientFloat 9s ease-in-out infinite;
+}
+
+@keyframes ambientFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.ambient-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.ambient-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(235, 193, 106, 0) 30%,
+    rgba(235, 193, 106, 0.45) 50%,
+    rgba(235, 193, 106, 0) 70%,
+    transparent 100%
+  );
+  transform: translateX(-100%);
+  animation: ambientShimmer 6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  pointer-events: none;
+}
+
+@keyframes ambientShimmer {
+  0% { transform: translateX(-100%); }
+  55% { transform: translateX(100%); }
+  100% { transform: translateX(100%); }
+}
+
+.ambient-twinkle {
+  animation: ambientTwinkle 4s ease-in-out infinite;
+  box-shadow:
+    0 0 6px 1px rgba(235, 193, 106, 0.55),
+    0 0 12px 3px rgba(235, 193, 106, 0.22);
+}
+
+@keyframes ambientTwinkle {
+  0%, 100% { opacity: 0.2; transform: scale(0.85); }
+  50% { opacity: 0.95; transform: scale(1.1); }
+}
+
+/* Soft ambient gold light that drifts across the hero */
+.ambient-drift {
+  animation: ambientDrift 24s ease-in-out infinite;
+}
+
+@keyframes ambientDrift {
+  0%, 100% { transform: translate(-50%, -50%) translateX(-18vw); opacity: 0.28; }
+  50% { transform: translate(-50%, -50%) translateX(18vw); opacity: 0.4; }
+}
+
+/* Slow ambient pulse — size breath for mandala layers */
+.ambient-breath-scale {
+  animation: ambientBreathScale 18s ease-in-out infinite;
+}
+
+@keyframes ambientBreathScale {
+  0%, 100% { transform: scale(1); opacity: 0.85; }
+  50% { transform: scale(1.04); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
